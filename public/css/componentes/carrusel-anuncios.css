@@ -1,0 +1,86 @@
+/* Componente: carrusel de anuncios (Bootstrap carousel con estilo propio). */
+
+.vn-carrusel {
+    position: relative;
+    padding: 16px;
+    border: 1px solid var(--vn-borde);
+    border-radius: 24px;
+    background: var(--vn-blanco);
+}
+
+.vn-carrusel .carousel-inner {
+    border-radius: 16px;
+}
+
+.vn-carrusel__imagen {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    background: var(--vn-gris-fondo);
+}
+
+.vn-carrusel__flecha {
+    top: 50%;
+    bottom: auto;
+    width: 48px;
+    height: 48px;
+    margin-top: -40px;
+    border: 1px solid var(--vn-borde);
+    border-radius: var(--vn-radio-pildora);
+    background: var(--vn-blanco);
+    box-shadow: 0 6px 18px rgba(17, 63, 50, 0.10);
+    font-size: 20px;
+    color: var(--vn-verde);
+    opacity: 1;
+}
+
+.vn-carrusel__flecha:hover,
+.vn-carrusel__flecha:focus {
+    color: var(--vn-verde);
+    opacity: 1;
+}
+
+.vn-carrusel__flecha--anterior {
+    left: 32px;
+}
+
+.vn-carrusel__flecha--siguiente {
+    right: 32px;
+}
+
+.vn-carrusel__puntos {
+    position: static;
+    margin: 16px 0 0;
+    gap: 8px;
+}
+
+.vn-carrusel__puntos [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--vn-radio-pildora);
+    background-color: var(--vn-punto-inactivo);
+    opacity: 1;
+    transition: width 0.2s ease;
+}
+
+.vn-carrusel__puntos .active {
+    width: 28px;
+    background-color: var(--vn-verde);
+}
+
+@media (max-width: 640px) {
+    .vn-carrusel__imagen {
+        height: 240px;
+    }
+
+    .vn-carrusel__flecha--anterior {
+        left: 24px;
+    }
+
+    .vn-carrusel__flecha--siguiente {
+        right: 24px;
+    }
+}

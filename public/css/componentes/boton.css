@@ -1,0 +1,99 @@
+/* Componente: botón (píldora, alto mínimo 44 px). */
+
+.vn-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: var(--vn-alto-minimo-boton);
+    padding: 11px 22px;
+    border: 1.5px solid transparent;
+    border-radius: var(--vn-radio-pildora);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.vn-boton--grande {
+    padding: 15px 26px;
+    font-size: 16px;
+}
+
+.vn-boton--compacto {
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+.vn-boton--primario {
+    background: var(--vn-ocre-cta);
+    color: var(--vn-blanco);
+}
+
+.vn-boton--primario:hover {
+    background: var(--vn-ocre-cta-hover);
+    color: var(--vn-blanco);
+}
+
+.vn-boton--secundario {
+    background: var(--vn-verde);
+    color: var(--vn-blanco);
+}
+
+.vn-boton--secundario:hover {
+    background: var(--vn-verde-hover);
+    color: var(--vn-blanco);
+}
+
+.vn-boton--contorno {
+    border-color: var(--vn-verde);
+    background: transparent;
+    color: var(--vn-verde);
+    font-weight: 600;
+}
+
+.vn-boton--contorno:hover {
+    background: var(--vn-verde-tinte);
+    color: var(--vn-verde);
+}
+
+.vn-boton--suave {
+    background: var(--vn-beige-boton);
+    color: var(--vn-texto-titulo);
+    font-weight: 600;
+}
+
+.vn-boton--suave:hover {
+    background: var(--vn-beige-boton-hover);
+    color: var(--vn-texto-titulo);
+}
+
+.vn-boton--enlace {
+    min-height: auto;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--vn-verde);
+}
+
+.vn-boton--enlace:hover {
+    color: var(--vn-verde-hover);
+    text-decoration: underline;
+}
+
+.vn-boton--enlace-ocre {
+    min-height: auto;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--vn-ocre-cta);
+}
+
+.vn-boton--enlace-ocre:hover {
+    color: var(--vn-ocre-cta-hover);
+    text-decoration: underline;
+}

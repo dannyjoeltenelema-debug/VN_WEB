@@ -78,18 +78,77 @@ Los colores de Bootstrap (`--bs-primary`, etc.) se sobrescriben en `tokens.css` 
    - Etiqueta con ícono; `h1` serif con "excelencia académica" en `--vn-verde-medio`; párrafo.
    - Botones "Agendar una cita" (ocre) y "Ver oferta académica" (beige).
    - Cifras con divisores: **900+ Estudiantes · 50+ Profesionales · 40+ Años de trayectoria**.
-   - A la derecha, foto con radio 28 px y dos tarjetas flotantes:
+   - A la derecha, carrusel de fotos con radio 28 px y dos tarjetas flotantes encima:
      - "Bachillerato técnico — Preparados para el futuro";
      - "Formación cristiana — Valores para la vida".
 2. **Carrusel de anuncios:** solo los vigentes con `mostrar_en_carrusel`, con flechas y puntos. Si no hay anuncios, la sección no se muestra.
 3. **Tres pilares:** Excelencia académica, Formación en valores, Club de Exploradores.
-4. **Oferta académica:** 3 tarjetas con foto (Inicial, Básica, Bachillerato Técnico) y un enlace a su página.
+4. **Oferta académica:** 4 tarjetas con carrusel de fotos (sección `niveles.{nivel}.portada`). Cada tarjeta lleva una etiqueta de edad sobre el título (pequeña, fondo verde tinte, texto verde), un texto breve y el enlace "Conocer más" a la página del nivel (`/oferta-academica/{nivel}`). Cuadrícula de 4 columnas en escritorio, 2 en tableta y 1 en celular, con tarjetas de la misma altura. Las mismas tarjetas se muestran en la página Oferta académica.
+
+   | Nivel | Edad | Texto de la tarjeta |
+   |---|---|---|
+   | Maternal | 1 a 3 años | Sus primeros pasos fuera de casa, en un ambiente cálido y seguro donde aprenden jugando y se sienten queridos. |
+   | Educación Inicial | 3 a 5 años | Juego, curiosidad y descubrimiento para desarrollar el lenguaje, la creatividad y la confianza que necesitan para llegar a la escuela. |
+   | Educación General Básica | 5 a 14 años | De Preparatoria a 10.º año aprenden a leer, razonar e investigar, con docentes que acompañan su crecimiento académico y personal. |
+   | Bachillerato Técnico | 15 a 17 años | Tres años que los preparan para la universidad y el trabajo, con formación técnica y principios cristianos que guían sus decisiones. |
+
+   Los textos viven en `config/oferta_academica.php` (única fuente para Inicio, Oferta académica y las páginas de nivel).
 5. **Admisiones:** 4 pasos numerados y un botón a la página.
-6. **Exploradores:** fondo hueso cálido, insignia del club, texto, etiquetas de actividades y botón verde.
+6. **Exploradores:** fondo hueso cálido, carrusel de fotos del club (sección `exploradores`), texto, etiquetas de actividades y botón verde.
 7. **Sucursales:** 2 tarjetas (Quito con la etiqueta "Atiende citas en línea").
 8. **Footer** verde oscuro: logo, Institución, Servicios, Contacto, redes y derechos.
 
 Los textos entre [corchetes] en los mockups son datos pendientes que entregará la institución: déjalos como marcadores visibles.
+
+## Carruseles de fotos
+
+Todo espacio de foto del sitio es un carrusel automático: el componente `<x-carrusel-fotos seccion="..." variante="hero|tarjeta|ancha" />`.
+No aplica a los logos, a la insignia de Exploradores ni al carrusel de anuncios (este sigue siendo manual, con flechas).
+
+- **Base:** componente Carousel de Bootstrap 5 (ya cargado por CDN), con transición de desvanecido (`carousel-fade`). Sin librerías nuevas.
+- **Comportamiento** (módulo `public/js/modulos/carrusel-fotos/`, que se inicializa con `data-carrusel-fotos` y `data-intervalo`):
+  - avanza solo cada 5 segundos;
+  - desfase: los carruseles de una misma página empiezan en momentos distintos para que no cambien a la vez;
+  - se pausa al pasar el mouse o al recibir foco con el teclado;
+  - botón de pausar/reanudar discreto en la esquina inferior derecha (`button` con `aria-label` "Pausar" / "Reanudar");
+  - con `prefers-reduced-motion` no avanza solo: el botón aparece en "Reanudar".
+- **Diseño:** puntos indicadores pequeños, sin flechas (en el hero van en columna sobre el botón de pausa, para que la tarjeta flotante no los tape). Estilos en `public/css/componentes/carrusel-fotos.css`. Nada de CSS ni JS en Blade.
+- **Fotos separadas del código:**
+  - Archivos en `public/img/fotos/{sección}/`; las secciones anidadas usan subcarpetas (`niveles.maternal.portada` → `public/img/fotos/niveles/maternal/portada/`). Secciones actuales: `hero`, `nosotros`, `exploradores`, `sucursal-quito`, `sucursal-cojimies` y las de cada nivel (ver "Página de nivel").
+  - La lista de cada carrusel se define en `config/fotos.php`: `archivo` (ruta dentro de `public/img/fotos`), `alt`, `ancho` y `alto` (tamaño real en píxeles).
+  - Mientras una sección no tenga fotos, se muestran 3 diapositivas de marcador ("Foto: {sección} 1/3", 2/3, 3/3) con el estilo de espacio de foto.
+  - Con una sola foto se muestra fija, sin puntos ni botón.
+- **Rendimiento:** solo la primera foto de cada carrusel carga de inmediato; las demás llevan `loading="lazy"`. Todas llevan `alt`, `width` y `height` para que la página no salte al cargar.
+- **Recomendación para las fotos:** JPG o WebP de unos 1600 px de ancho como máximo y menos de 300 KB cada una. Se recortan con `object-fit: cover`, así que el motivo principal debe ir al centro.
+
+## Página de nivel (`/oferta-academica/{nivel}`)
+
+Una sola plantilla (`publico/oferta-academica/nivel.blade.php`) para Maternal, Inicial, Básica y Bachillerato, compuesta por componentes `<x-nivel.*>`.
+El contenido sale de `config/oferta_academica.php`; los medios, de `config/fotos.php` → `niveles.{nivel}`. Los bloques que un nivel no tiene no se muestran.
+`{nivel}` solo acepta las claves configuradas (`maternal`, `inicial`, `basica`, `bachillerato`); cualquier otro valor responde 404.
+
+**Bloques, en este orden** (visual primero, poco texto):
+
+- **A. Portada** (fondo hueso), dos columnas que se apilan en celular:
+  - izquierda: etiqueta de edad, `h1` serif con el nombre del nivel, la frase llamativa (grande) y una bajada de una línea;
+  - derecha: carrusel de fotos grande (`niveles.{nivel}.portada`).
+- **B. Así aprenden:** 3 ítems en fila (1 columna en celular), cada uno con un ícono de Bootstrap Icons en un círculo y una frase corta. Sin párrafos.
+- **C. Etapas** (solo si el nivel tiene): tarjetas compactas con nombre, etiqueta de grado y edad, y una frase.
+- **D. Figuras profesionales** (solo Bachillerato): 4 tarjetas, cada una con su carrusel (`niveles.bachillerato.figuras.{figura}`), nombre y una frase. Debajo, el bloque destacado de **Producción** a dos columnas: texto corto + carrusel (`niveles.bachillerato.produccion`).
+- **E. Galería:** mosaico de 1 elemento grande y 4 pequeños (2 columnas en celular). Cada elemento es foto o video (`niveles.{nivel}.galeria`); el primer espacio está pensado para un video.
+- **F. Valores:** franja verde botella con una sola frase grande en serif, texto blanco y una línea decorativa ocre. En Maternal, una segunda línea pequeña con el mensaje de familia.
+- **G. Cierre:** enlace "Ver proceso de admisión" y botones píldora a los otros 3 niveles.
+
+**Regla de oro:** ningún bloque lleva más de 2 líneas de texto seguidas.
+
+**Fotos y videos:**
+
+- Fotos en `public/img/fotos/niveles/{nivel}/{bloque}/` (`portada`, `galeria`; en Bachillerato además `produccion`).
+- Figuras profesionales en `public/img/fotos/niveles/bachillerato/figuras/{figura}/` (`soporte-informatico`, `electromecanica-automotriz`, `mecatronica`, `gestion-financiera-contable`).
+- Videos cortos en `public/videos/niveles/{nivel}/`, solo en la galería. Se registran con `'tipo' => 'video'`, `archivo`, `poster` (imagen de portada en `public/img/fotos/...`), `descripcion`, `ancho` y `alto`.
+- Videos con `<video muted loop playsinline preload="none">`, imagen `poster` y botón accesible de pausar/reanudar. El módulo `public/js/modulos/video-galeria/` los reproduce solo mientras están visibles (IntersectionObserver), los pausa al salir de pantalla y no los inicia solo con `prefers-reduced-motion`.
+- La CSP permite `media-src 'self'`: los videos se sirven desde el propio sitio, nunca desde servicios externos.
+- Sin medios reales, cada espacio muestra un marcador: "Foto: {nivel} – {bloque}" o "Video: {nivel}".
 
 ## Agendar cita (ver `Cita.dc.html`)
 

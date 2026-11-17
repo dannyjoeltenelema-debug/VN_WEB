@@ -1,0 +1,157 @@
+/*
+ * Componente: carrusel automático de fotos (Bootstrap carousel con desvanecido).
+ * Incluye el marcador que se muestra mientras no hay fotos reales.
+ * variante: hero | tarjeta | ancha
+ */
+
+.vn-carrusel-fotos {
+    position: relative;
+    overflow: hidden;
+    background: var(--vn-fondo-foto);
+}
+
+.vn-carrusel-fotos .carousel-inner,
+.vn-carrusel-fotos .carousel-item {
+    height: 100%;
+}
+
+.vn-carrusel-fotos__imagen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Encuadre: qué parte de la foto se conserva al recortarla (config/fotos.php → encuadre) */
+.vn-carrusel-fotos__imagen--arriba {
+    object-position: center 25%;
+}
+
+.vn-carrusel-fotos__imagen--centro {
+    object-position: center;
+}
+
+.vn-carrusel-fotos__imagen--abajo {
+    object-position: center 75%;
+}
+
+/* Variantes de tamaño */
+.vn-carrusel-fotos--hero {
+    height: 500px;
+    border-radius: var(--vn-radio-foto);
+}
+
+.vn-carrusel-fotos--tarjeta {
+    height: 180px;
+    background: var(--vn-verde-tinte);
+}
+
+.vn-carrusel-fotos--ancha {
+    height: 360px;
+    border-radius: var(--vn-radio-foto);
+}
+
+/* Marcador mientras no hay fotos */
+.vn-foto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+    padding: 16px 16px 40px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--vn-texto-etiqueta);
+}
+
+.vn-foto .bi {
+    font-size: 40px;
+    color: var(--vn-icono-foto);
+}
+
+.vn-carrusel-fotos--hero .vn-foto {
+    font-size: 14px;
+}
+
+.vn-carrusel-fotos--tarjeta .vn-foto .bi {
+    display: none;
+}
+
+/* Puntos: pequeños, con zona de toque mayor gracias al borde transparente */
+.vn-carrusel-fotos__puntos {
+    margin-bottom: 8px;
+    gap: 0;
+}
+
+.vn-carrusel-fotos__puntos [data-bs-target] {
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    border: 6px solid transparent;
+    border-radius: var(--vn-radio-pildora);
+    background-clip: padding-box;
+    background-color: var(--vn-blanco);
+    box-sizing: content-box;
+    filter: var(--vn-sombra-punto-foto);
+    opacity: 0.6;
+}
+
+.vn-carrusel-fotos__puntos .active {
+    opacity: 1;
+}
+
+/* En el hero la tarjeta flotante inferior tapa el centro: los puntos van en columna, sobre la pausa */
+.vn-carrusel-fotos--hero .vn-carrusel-fotos__puntos {
+    right: 22px;
+    bottom: 54px;
+    left: auto;
+    flex-direction: column;
+    margin: 0;
+}
+
+/* Botón pausar / reanudar: discreto, en la esquina inferior derecha */
+.vn-carrusel-fotos__pausa {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vn-radio-pildora);
+    background: var(--vn-fondo-control-foto);
+    box-shadow: var(--vn-sombra-control-foto);
+    font-size: 18px;
+    color: var(--vn-verde);
+    opacity: 0.85;
+    transition: opacity 0.15s ease;
+}
+
+.vn-carrusel-fotos__pausa:hover,
+.vn-carrusel-fotos__pausa:focus-visible {
+    opacity: 1;
+}
+
+.vn-carrusel-fotos--tarjeta .vn-carrusel-fotos__pausa {
+    right: 10px;
+    bottom: 10px;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+}
+
+@media (max-width: 640px) {
+    .vn-carrusel-fotos--hero {
+        height: 340px;
+    }
+
+    .vn-carrusel-fotos--ancha {
+        height: 240px;
+    }
+}

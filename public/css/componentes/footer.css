@@ -1,0 +1,124 @@
+/* Componente: pie de página (verde oscuro). */
+
+.vn-footer {
+    padding: 64px var(--vn-margen-lateral) 28px;
+    background: var(--vn-verde-oscuro);
+    color: var(--vn-footer-texto);
+}
+
+.vn-footer__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+.vn-footer__columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 36px;
+}
+
+.vn-footer__columna,
+.vn-footer__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vn-footer__marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vn-footer__logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--vn-blanco);
+}
+
+.vn-footer__logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.vn-footer__nombre {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--vn-blanco);
+}
+
+.vn-footer__lema {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--vn-footer-texto-suave);
+}
+
+.vn-footer__titulo {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vn-footer-titulo);
+}
+
+.vn-footer__enlace,
+.vn-footer__dato {
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--vn-footer-texto);
+}
+
+.vn-footer__enlace:hover {
+    color: var(--vn-blanco);
+    text-decoration: underline;
+}
+
+.vn-footer__redes {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 6px 0 0;
+    list-style: none;
+}
+
+.vn-footer__red {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--vn-footer-borde);
+    border-radius: var(--vn-radio-pildora);
+    font-size: 18px;
+    text-decoration: none;
+    color: var(--vn-blanco);
+}
+
+a.vn-footer__red:hover {
+    background: var(--vn-footer-borde);
+    color: var(--vn-blanco);
+}
+
+.vn-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--vn-footer-borde);
+    font-size: 13px;
+    color: var(--vn-footer-legal);
+}

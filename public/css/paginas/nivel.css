@@ -1,0 +1,189 @@
+/* Página: nivel educativo (/oferta-academica/{nivel}). Bloques A–G de docs/ui/GUIA-UI.md. */
+
+/* A. Portada */
+.vn-nivel-portada__textos {
+    gap: 16px;
+}
+
+.vn-nivel-portada__edad {
+    align-self: flex-start;
+    color: var(--vn-verde);
+}
+
+.vn-nivel-portada__titulo {
+    margin: 0;
+    font-family: var(--vn-fuente-serif);
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--vn-texto-titulo);
+}
+
+.vn-nivel-portada__frase {
+    max-width: 30ch;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--vn-verde-medio);
+}
+
+/* B. Así aprenden */
+.vn-nivel-aprenden {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vn-nivel-aprenden__item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    border: 1px solid var(--vn-borde);
+    border-radius: var(--vn-radio-tarjeta);
+    background: var(--vn-blanco);
+}
+
+.vn-nivel-aprenden__icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--vn-radio-pildora);
+    background: var(--vn-verde-tinte);
+    font-size: 26px;
+    color: var(--vn-verde);
+}
+
+.vn-nivel-aprenden__icono--ocre {
+    background: var(--vn-ocre-tinte);
+    color: var(--vn-ocre-cta);
+}
+
+.vn-nivel-aprenden__texto {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--vn-texto-titulo);
+}
+
+/* D. Producción (bloque destacado debajo de las figuras) */
+.vn-nivel-produccion {
+    margin-top: 16px;
+    padding: 40px;
+    border: 1px solid var(--vn-borde-calido);
+    border-radius: var(--vn-radio-foto);
+    background: var(--vn-ocre-tinte);
+}
+
+/* E. Galería en mosaico: 1 grande + 4 pequeños */
+.vn-nivel-galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 160px;
+    gap: 12px;
+}
+
+.vn-nivel-galeria > .vn-medio--grande {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* F. Valores: franja verde botella */
+.vn-nivel-valores {
+    background: var(--vn-verde);
+    text-align: center;
+}
+
+.vn-nivel-valores__contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.vn-nivel-valores__linea {
+    display: block;
+    width: 64px;
+    height: 3px;
+    border-radius: var(--vn-radio-pildora);
+    background: var(--vn-ocre);
+}
+
+.vn-nivel-valores__frase {
+    max-width: 34ch;
+    margin: 0;
+    font-family: var(--vn-fuente-serif);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--vn-blanco);
+}
+
+.vn-nivel-valores__familia {
+    max-width: 60ch;
+    margin: 0;
+    font-size: 16px;
+    color: var(--vn-footer-texto);
+}
+
+/* G. Cierre */
+.vn-nivel-cierre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.vn-nivel-cierre__niveles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.vn-nivel-cierre__titulo {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--vn-texto-etiqueta);
+}
+
+/* Tableta y escritorio */
+@media (min-width: 768px) {
+    .vn-nivel-aprenden {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .vn-nivel-galeria {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: 200px;
+        gap: 16px;
+    }
+}
+
+/* Celular */
+@media (max-width: 640px) {
+    .vn-nivel-portada__titulo {
+        font-size: 40px;
+    }
+
+    .vn-nivel-portada__frase {
+        font-size: 20px;
+    }
+
+    .vn-nivel-produccion {
+        padding: 24px;
+    }
+
+    .vn-nivel-valores__frase {
+        font-size: 24px;
+    }
+}

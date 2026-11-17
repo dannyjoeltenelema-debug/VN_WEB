@@ -1,0 +1,74 @@
+/*
+ * Componente: elemento de galería (foto, video corto o marcador).
+ * Ocupa todo el alto y ancho de su celda; el tamaño lo define el contenedor (p. ej. el mosaico).
+ */
+
+.vn-medio {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: var(--vn-radio-tarjeta);
+    background: var(--vn-fondo-foto);
+}
+
+.vn-medio__contenido {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vn-medio__contenido--arriba {
+    object-position: center 25%;
+}
+
+.vn-medio__contenido--abajo {
+    object-position: center 75%;
+}
+
+/* Marcador mientras no hay medio real (mismo estilo que el espacio de foto) */
+.vn-medio--marcador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--vn-texto-etiqueta);
+}
+
+.vn-medio--marcador .bi {
+    font-size: 32px;
+    color: var(--vn-icono-foto);
+}
+
+/* Botón pausar / reanudar del video: discreto, en la esquina inferior derecha */
+.vn-medio__pausa {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vn-radio-pildora);
+    background: var(--vn-fondo-control-foto);
+    box-shadow: var(--vn-sombra-control-foto);
+    font-size: 18px;
+    color: var(--vn-verde);
+    opacity: 0.85;
+    transition: opacity 0.15s ease;
+}
+
+.vn-medio__pausa:hover,
+.vn-medio__pausa:focus-visible {
+    opacity: 1;
+}

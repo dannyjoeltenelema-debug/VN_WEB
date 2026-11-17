@@ -1,0 +1,250 @@
+/* Base: tipografía, contenedor, secciones y utilidades propias. */
+
+body {
+    font-family: var(--vn-fuente);
+    color: var(--vn-texto);
+    background: var(--vn-blanco);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--vn-verde);
+}
+
+a:hover {
+    color: var(--vn-verde-hover);
+}
+
+:focus-visible {
+    outline: 3px solid var(--vn-ocre-cta);
+    outline-offset: 2px;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Saltar al contenido (accesibilidad con teclado) */
+.vn-saltar {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    padding: 12px 20px;
+    border-radius: var(--vn-radio-pildora);
+    background: var(--vn-verde);
+    color: var(--vn-blanco);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.vn-saltar:focus {
+    top: 12px;
+    color: var(--vn-blanco);
+}
+
+/* Contenedor y secciones */
+.vn-contenedor {
+    max-width: var(--vn-ancho-maximo);
+    margin: 0 auto;
+}
+
+.vn-seccion {
+    padding: var(--vn-seccion-y) var(--vn-margen-lateral);
+}
+
+.vn-cabecera-pagina {
+    padding-top: 72px;
+    padding-bottom: 64px;
+}
+
+.vn-seccion--hueso {
+    background: var(--vn-hueso);
+}
+
+.vn-seccion--hueso-calido {
+    background: var(--vn-hueso-calido);
+}
+
+.vn-seccion--gris {
+    background: var(--vn-gris-fondo);
+}
+
+.vn-pila {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.vn-pila--compacta {
+    gap: 28px;
+}
+
+/* Dos columnas: imagen + textos (se apila en celular) */
+.vn-dos-columnas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 56px;
+}
+
+.vn-dos-columnas > * {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.vn-dos-columnas__textos {
+    display: flex;
+    flex: 1 1 480px;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Insignia del club sobre fondo blanco */
+.vn-insignia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--vn-borde-calido);
+    border-radius: var(--vn-radio-foto);
+    background: var(--vn-blanco);
+}
+
+/* Insignia pequeña junto a un bloque de texto */
+.vn-dos-columnas > .vn-insignia--compacta {
+    flex: 0 1 260px;
+    max-width: 260px;
+    border-radius: var(--vn-radio-tarjeta);
+}
+
+.vn-insignia__imagen {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+}
+
+/* Cuadrícula de tarjetas adaptable */
+.vn-rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vn-rejilla--pasos {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.vn-rejilla--amplia {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* Niveles de la oferta académica: 1 columna en celular, 2 en tableta y 4 en escritorio */
+.vn-rejilla--niveles {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .vn-rejilla--niveles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1100px) {
+    .vn-rejilla--niveles {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* Texto */
+.vn-parrafo {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--vn-texto-suave);
+}
+
+.vn-parrafo--grande {
+    font-size: 17px;
+}
+
+.vn-marcador {
+    color: var(--vn-texto-suave);
+}
+
+/* Etiquetas tipo chip */
+.vn-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vn-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--vn-borde-calido);
+    border-radius: var(--vn-radio-pildora);
+    background: var(--vn-blanco);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vn-verde);
+}
+
+.vn-chip--verde {
+    border: 0;
+    background: var(--vn-verde-tinte);
+}
+
+.vn-chip--gris {
+    border: 0;
+    background: var(--vn-gris-suave);
+    color: var(--vn-texto-suave);
+}
+
+.vn-chip--compacto {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Lista de datos (ícono + texto) */
+.vn-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    color: var(--vn-texto-suave);
+}
+
+.vn-datos li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.vn-datos .bi {
+    color: var(--vn-verde);
+}
+
+@media (max-width: 640px) {
+    .vn-seccion {
+        padding-top: var(--vn-seccion-y-movil);
+        padding-bottom: var(--vn-seccion-y-movil);
+    }
+}

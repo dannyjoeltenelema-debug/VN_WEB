@@ -1,0 +1,66 @@
+/* Componente: encabezado de sección (etiqueta + título + párrafo + acción opcional). */
+
+.vn-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.vn-encabezado__textos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 680px;
+}
+
+.vn-encabezado--centrado {
+    justify-content: center;
+    text-align: center;
+}
+
+.vn-encabezado--centrado .vn-encabezado__textos {
+    align-items: center;
+}
+
+.vn-encabezado__etiqueta {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vn-ocre-cta);
+}
+
+.vn-encabezado__titulo {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--vn-verde);
+}
+
+.vn-encabezado__titulo--pagina {
+    font-family: var(--vn-fuente-serif);
+    font-size: 48px;
+    line-height: 1.15;
+    color: var(--vn-texto-titulo);
+}
+
+.vn-encabezado__parrafo {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--vn-texto-suave);
+}
+
+@media (max-width: 640px) {
+    .vn-encabezado__titulo {
+        font-size: 28px;
+    }
+
+    .vn-encabezado__titulo--pagina {
+        font-size: 36px;
+    }
+}

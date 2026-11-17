@@ -1,0 +1,95 @@
+/*
+ * Tokens de diseño — única fuente de colores, tipografía, radios y espacios.
+ * Valores aprobados en docs/ui/GUIA-UI.md (y tonos secundarios del mockup Home.dc.html).
+ */
+:root {
+    /* Marca */
+    --vn-verde: #113f32;
+    --vn-verde-hover: #0b2a21;
+    --vn-verde-oscuro: #0c2f25;
+    --vn-verde-medio: #1f6f55;
+    --vn-verde-tinte: #eef3f0;
+    --vn-verde-tinte-2: #e6eee9;
+    --vn-ocre-cta: #9a6a1c;
+    --vn-ocre-cta-hover: #855b17;
+    --vn-ocre: #c68b2c;
+    --vn-ocre-tinte: #f7efe1;
+    --vn-beige-boton: #efe9dd;
+    --vn-beige-boton-hover: #e5ddcc;
+
+    /* Fondos */
+    --vn-blanco: #ffffff;
+    --vn-hueso: #faf8f4;
+    --vn-hueso-calido: #faf7f1;
+    --vn-gris-fondo: #f8f9fa;
+    --vn-gris-suave: #f3f4f4;
+    --vn-fondo-boton-menu: #f3f6f4;
+    --vn-fondo-foto: #e9e4d9;
+
+    /* Bordes y divisores */
+    --vn-borde: #e8ece9;
+    --vn-borde-calido: #ece4d4;
+    --vn-divisor: #dcd5c7;
+    --vn-punto-inactivo: #c9d3cf;
+
+    /* Texto */
+    --vn-texto: #1f2a26;
+    --vn-texto-titulo: #16241f;
+    --vn-texto-nav: #34413c;
+    --vn-texto-suave: #4d5a55;
+    --vn-texto-etiqueta: #5b6662;
+    --vn-icono-foto: #7d8a84;
+
+    /* Estados */
+    --vn-error: #a12a1f;
+    --vn-error-fondo: #fdf0ef;
+
+    /* Footer */
+    --vn-footer-texto: #d7e3de;
+    --vn-footer-texto-suave: #b9cbc4;
+    --vn-footer-legal: #a9bdb5;
+    --vn-footer-titulo: #e5c48a;
+    --vn-footer-borde: #2c5a4c;
+
+    /* Tipografía */
+    --vn-fuente: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --vn-fuente-serif: 'Playfair Display', Georgia, serif;
+
+    /* Formas */
+    --vn-radio-pildora: 999px;
+    --vn-radio-tarjeta: 20px;
+    --vn-radio-foto: 28px;
+    --vn-radio-campo: 12px;
+    --vn-sombra-flotante: 0 14px 36px rgba(22, 36, 31, 0.12);
+    --vn-sombra-menu: 0 12px 32px rgba(17, 63, 50, 0.10);
+
+    /* Controles sobre fotos (carrusel de fotos) */
+    --vn-fondo-control-foto: rgba(255, 255, 255, 0.9);
+    --vn-sombra-control-foto: 0 2px 8px rgba(22, 36, 31, 0.22);
+    --vn-sombra-punto-foto: drop-shadow(0 0 1.5px rgba(22, 36, 31, 0.7));
+
+    /* Espacios */
+    --vn-ancho-maximo: 1240px;
+    --vn-margen-lateral: 24px;
+    --vn-seccion-y: 88px;
+    --vn-seccion-y-movil: 56px;
+    --vn-alto-minimo-boton: 44px;
+
+    /* Sobrescritura de Bootstrap */
+    --bs-primary: var(--vn-verde);
+    --bs-primary-rgb: 17, 63, 50;
+    --bs-secondary: var(--vn-ocre-cta);
+    --bs-secondary-rgb: 154, 106, 28;
+    --bs-body-font-family: var(--vn-fuente);
+    --bs-body-color: var(--vn-texto);
+    --bs-body-bg: var(--vn-blanco);
+    --bs-emphasis-color: var(--vn-texto-titulo);
+    --bs-heading-color: var(--vn-verde);
+    --bs-link-color: var(--vn-verde);
+    --bs-link-color-rgb: 17, 63, 50;
+    --bs-link-hover-color: var(--vn-verde-hover);
+    --bs-link-hover-color-rgb: 11, 42, 33;
+    --bs-border-color: var(--vn-borde);
+    --bs-border-radius: var(--vn-radio-campo);
+    --bs-focus-ring-color: rgba(17, 63, 50, 0.35);
+}

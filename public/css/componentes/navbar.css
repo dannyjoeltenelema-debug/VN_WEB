@@ -1,0 +1,307 @@
+/*
+ * Componente: barra de navegación.
+ * Se recoge en menú de hamburguesa por debajo de 1100 px. Bootstrap no tiene ese punto de quiebre
+ * (navbar-expand-xl es 1200 px), así que el comportamiento expandido se define aquí.
+ */
+
+.vn-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    border-bottom: 1px solid var(--vn-borde);
+    background: var(--vn-blanco);
+}
+
+.vn-navbar__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 24px;
+    max-width: var(--vn-ancho-maximo);
+    margin: 0 auto;
+    padding: 14px var(--vn-margen-lateral);
+}
+
+.vn-navbar__marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.vn-navbar__logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.vn-navbar__nombre {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.vn-navbar__nombre-superior {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vn-texto-etiqueta);
+}
+
+.vn-navbar__nombre-principal {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--vn-verde);
+}
+
+.vn-navbar__hamburguesa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--vn-fondo-boton-menu);
+    font-size: 24px;
+    color: var(--vn-verde);
+}
+
+/* Menú colapsable (celular y tableta) */
+.vn-navbar__menu {
+    flex-basis: 100%;
+}
+
+.vn-navbar__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 14px;
+    padding: 12px 0 8px;
+    border-top: 1px solid var(--vn-borde);
+}
+
+.vn-navbar__enlaces {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vn-navbar__enlace {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 4px;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--vn-texto);
+}
+
+.vn-navbar__enlace:hover {
+    color: var(--vn-verde);
+}
+
+.vn-navbar__enlace--activo {
+    font-weight: 600;
+    color: var(--vn-verde);
+}
+
+/* "Institucional" en celular: subtítulo con sus enlaces siempre visibles */
+.vn-navbar__desplegable-boton {
+    padding: 12px 4px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vn-texto-etiqueta);
+    pointer-events: none;
+}
+
+.vn-navbar__desplegable-boton .bi {
+    display: none;
+}
+
+.vn-navbar__submenu {
+    position: static;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    list-style: none;
+}
+
+.vn-navbar__subenlace {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--vn-texto);
+}
+
+.vn-navbar__subenlace:hover,
+.vn-navbar__subenlace:focus {
+    background: var(--vn-verde-tinte);
+    color: var(--vn-verde);
+}
+
+.vn-navbar__subenlace--activo {
+    font-weight: 600;
+    color: var(--vn-verde);
+}
+
+.vn-navbar__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+}
+
+.vn-navbar__acciones .vn-boton {
+    flex: 1 1 160px;
+}
+
+.vn-navbar__accion-cita {
+    order: -1;
+}
+
+/* Escritorio: 1100 px en adelante */
+@media (min-width: 1100px) {
+    .vn-navbar__barra {
+        flex-wrap: nowrap;
+    }
+
+    .vn-navbar__hamburguesa {
+        display: none;
+    }
+
+    .vn-navbar__menu.collapse {
+        display: flex !important;
+        flex-basis: auto;
+        flex-grow: 1;
+    }
+
+    .vn-navbar__contenido {
+        flex-direction: row;
+        flex-grow: 1;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .vn-navbar__enlaces {
+        flex-direction: row;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .vn-navbar__enlace {
+        padding: 10px 12px;
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        color: var(--vn-texto-nav);
+    }
+
+    .vn-navbar__enlace--activo {
+        border-bottom-color: var(--vn-ocre);
+    }
+
+    .vn-navbar__desplegable {
+        position: relative;
+    }
+
+    .vn-navbar__desplegable-boton {
+        padding: 10px 12px;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: normal;
+        text-transform: none;
+        color: var(--vn-texto-nav);
+        cursor: pointer;
+        pointer-events: auto;
+    }
+
+    .vn-navbar__desplegable-boton .bi {
+        display: inline;
+        font-size: 12px;
+    }
+
+    .vn-navbar__submenu {
+        position: absolute;
+        top: 46px;
+        left: 0;
+        display: none;
+        min-width: 240px;
+        padding: 8px;
+        border: 1px solid var(--vn-borde);
+        border-radius: 12px;
+        background: var(--vn-blanco);
+        box-shadow: var(--vn-sombra-menu);
+    }
+
+    .vn-navbar__submenu.show {
+        display: block;
+    }
+
+    .vn-navbar__subenlace {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .vn-navbar__acciones {
+        flex-wrap: nowrap;
+        padding: 0;
+    }
+
+    .vn-navbar__acciones .vn-boton {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .vn-navbar__accion-cita {
+        order: 0;
+    }
+}
+
+/* Escritorio estrecho: misma barra, con menos relleno para que quepa sin desbordar */
+@media (min-width: 1100px) and (max-width: 1279.98px) {
+    .vn-navbar__barra {
+        gap: 0 16px;
+    }
+
+    .vn-navbar__contenido {
+        gap: 16px;
+    }
+
+    .vn-navbar__enlaces {
+        gap: 0;
+    }
+
+    .vn-navbar__enlace,
+    .vn-navbar__desplegable-boton {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    .vn-navbar__acciones {
+        gap: 8px;
+    }
+
+    .vn-navbar__acciones .vn-boton {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+}
