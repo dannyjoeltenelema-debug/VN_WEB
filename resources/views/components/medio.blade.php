@@ -1,7 +1,8 @@
 {{--
     Un elemento de galería: foto, video corto o marcador si aún no hay medio real.
     medio: elemento de config/fotos.php (o null). Foto: archivo, alt, ancho, alto, encuadre.
-           Video: tipo "video", archivo (en public/videos), poster (en public/img/fotos), descripcion, ancho, alto.
+           Video: tipo "video", archivo (en public/videos), descripcion, ancho, alto y poster opcional
+           (en public/img/fotos; sin poster se muestra el primer cuadro del video).
     marcador: texto que se muestra cuando no hay medio ("Foto: Maternal – galería", "Video: Maternal").
     marcadorVideo: true si el espacio está pensado para un video (cambia el ícono del marcador).
     grande: elemento principal del mosaico de galería.
@@ -28,7 +29,14 @@
     @endonce
 
     <figure {{ $attributes->class(['vn-medio', 'vn-medio--grande' => $grande, 'vn-medio--video']) }} data-video-galeria>
-        <video class="vn-medio__contenido" width="{{ $medio['ancho'] }}" height="{{ $medio['alto'] }}" poster="{{ asset('img/fotos/'.$medio['poster']) }}" aria-label="{{ $medio['descripcion'] }}" muted loop playsinline preload="none">
+        <video
+            class="vn-medio__contenido" width="{{ $medio['ancho'] }}" height="{{ $medio['alto'] }}" aria-label="{{ $medio['descripcion'] }}" muted loop playsinline
+            @isset($medio['poster'])
+                poster="{{ asset('img/fotos/'.$medio['poster']) }}" preload="none"
+            @else
+                preload="metadata"
+            @endisset
+        >
             <source src="{{ asset('videos/'.$medio['archivo']) }}" type="video/mp4">
         </video>
         <button type="button" class="vn-medio__pausa" data-video-pausa aria-label="Reanudar">

@@ -73,6 +73,7 @@
     --vn-margen-lateral: 24px;
     --vn-seccion-y: 88px;
     --vn-seccion-y-movil: 56px;
+    --vn-alto-navbar: 80px; /* altura de la barra fija; margen de llegada a las anclas */
     --vn-alto-minimo-boton: 44px;
 
     /* Sobrescritura de Bootstrap */

@@ -15,7 +15,6 @@ declare(strict_types=1);
 | - etapas: subniveles (nombre, grado y edad, frase). Vacío = el bloque no se muestra.
 | - figuras: figuras profesionales (solo Bachillerato). Cada una tiene su carrusel en
 |   config/fotos.php → niveles.bachillerato.figuras.{clave}.
-| - produccion: bloque destacado (titulo y texto) o null.
 | - valores: frase de la franja verde. familia: segunda línea opcional.
 | - medios: prefijo de las secciones en config/fotos.php (portada, galeria, …).
 |   Las carpetas siguen la misma ruta: public/img/fotos/niveles/{nivel}/{bloque}/.
@@ -40,7 +39,6 @@ return [
             ],
             'etapas' => [],
             'figuras' => [],
-            'produccion' => null,
             'valores' => 'Aprenden a compartir, a esperar su turno y a sentirse amados por Dios.',
             'familia' => 'Acompañamos a los padres en la adaptación y celebramos juntos cada avance.',
             'medios' => 'niveles.maternal',
@@ -63,7 +61,6 @@ return [
                 ['nombre' => 'Inicial 2', 'detalle' => '4 a 5 años', 'texto' => 'Primeros pasos hacia la lectura, la escritura y los números.'],
             ],
             'figuras' => [],
-            'produccion' => null,
             'valores' => 'Respeto, gratitud y honestidad, aprendidos con historias bíblicas.',
             'familia' => null,
             'medios' => 'niveles.inicial',
@@ -88,7 +85,6 @@ return [
                 ['nombre' => 'Básica Superior', 'detalle' => '8.º a 10.º EGB · 12 a 14 años', 'texto' => 'Pensamiento crítico, proyectos y orientación vocacional.'],
             ],
             'figuras' => [],
-            'produccion' => null,
             'valores' => 'Formamos carácter: honestidad, respeto y servicio, con principios cristianos para decidir bien.',
             'familia' => null,
             'medios' => 'niveles.basica',
@@ -112,10 +108,6 @@ return [
                 'electromecanica-automotriz' => ['nombre' => 'Electromecánica Automotriz', 'texto' => 'Diagnóstico y reparación de los sistemas del vehículo.'],
                 'mecatronica' => ['nombre' => 'Mecatrónica', 'texto' => 'Mecánica, electrónica y automatización en un solo perfil.'],
                 'gestion-financiera-contable' => ['nombre' => 'Gestión Financiera y Contable', 'texto' => 'Contabilidad, finanzas y gestión administrativa.'],
-            ],
-            'produccion' => [
-                'titulo' => 'Producción',
-                'texto' => 'Desde el colegio trabajan en encargos reales dentro de la institución. Aprenden haciendo, con clientes y resultados de verdad.',
             ],
             'valores' => 'Profesionales competentes y personas íntegras, con liderazgo ético y vocación de servicio.',
             'familia' => null,

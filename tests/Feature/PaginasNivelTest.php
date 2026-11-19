@@ -31,7 +31,7 @@ class PaginasNivelTest extends TestCase
             ->assertViewIs('publico.oferta-academica.nivel')
             ->assertSee($frase)
             ->assertSeeInOrder(['Así aprenden', 'Galería', 'vn-nivel-valores', 'Ver proceso de admisión'], false)
-            ->assertSee('href="'.route('admisiones').'"', false);
+            ->assertSee('href="'.route('inicio').'#admisiones"', false);
 
         $this->assertSame(1, substr_count($respuesta->getContent(), '<h1'));
     }
@@ -82,11 +82,15 @@ class PaginasNivelTest extends TestCase
         $this->get(route('oferta-academica.nivel', 'bachillerato'))
             ->assertDontSee('Etapas')
             ->assertSeeInOrder(['15 a 17 años', '1.º a 3.º'])
-            ->assertSeeInOrder(['Figuras profesionales', 'Soporte Informático', 'Electromecánica Automotriz', 'Mecatrónica', 'Gestión Financiera y Contable', 'Producción']);
+            ->assertSeeInOrder(['Figuras profesionales', 'Soporte Informático', 'Electromecánica Automotriz', 'Mecatrónica', 'Gestión Financiera y Contable'])
+            ->assertDontSee('vn-nivel-produccion', false)
+            ->assertDontSee('encargos reales');
     }
 
     public function test_la_galeria_muestra_cinco_espacios_con_marcadores_de_foto_y_video(): void
     {
+        config()->set('fotos.niveles.inicial.galeria.fotos', []);
+
         $html = $this->get(route('oferta-academica.nivel', 'inicial'))->getContent();
 
         $this->assertSame(5, substr_count($html, 'class="vn-medio'));
@@ -102,13 +106,25 @@ class PaginasNivelTest extends TestCase
 
         $html = $this->get(route('oferta-academica.nivel', 'inicial'))->getContent();
 
-        $this->assertMatchesRegularExpression('/<video[^>]+muted loop playsinline preload="none"/', $html);
+        $this->assertMatchesRegularExpression('/<video[^>]+muted loop playsinline\s+poster="[^"]+" preload="none"/', $html);
         $this->assertStringContainsString('poster="'.asset('img/fotos/niveles/inicial/galeria/recreo.jpg').'"', $html);
         $this->assertStringContainsString('src="'.asset('videos/niveles/inicial/recreo.mp4').'"', $html);
         $this->assertStringContainsString('aria-label="Niños jugando en el recreo"', $html);
         $this->assertStringContainsString('data-video-pausa aria-label="Reanudar"', $html);
         $this->assertSame(1, substr_count($html, 'js/modulos/video-galeria/main.js'));
         $this->assertSame(4, substr_count($html, 'Foto: Educación Inicial – galería</span>'));
+    }
+
+    public function test_un_video_sin_poster_muestra_su_primer_cuadro(): void
+    {
+        config()->set('fotos.niveles.inicial.galeria.fotos', [
+            ['tipo' => 'video', 'archivo' => 'niveles/inicial/recreo.mp4', 'descripcion' => 'Niños jugando en el recreo', 'ancho' => 1280, 'alto' => 720],
+        ]);
+
+        $html = $this->get(route('oferta-academica.nivel', 'inicial'))->getContent();
+
+        $this->assertStringContainsString('preload="metadata"', $html);
+        $this->assertStringNotContainsString('poster=', $html);
     }
 
     public function test_cada_nivel_tiene_sus_secciones_de_medios_configuradas(): void

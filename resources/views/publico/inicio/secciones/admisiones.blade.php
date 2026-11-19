@@ -1,13 +1,30 @@
-<section class="vn-seccion" aria-labelledby="titulo-admisiones">
+<section id="admisiones" class="vn-seccion vn-seccion--ancla" aria-labelledby="titulo-admisiones">
     <div class="vn-contenedor vn-pila">
-        <x-encabezado-seccion etiqueta="Admisiones" titulo="Así es el proceso de admisión" id="titulo-admisiones">
-            [Pasos de ejemplo: confirmar con Secretaría]
+        <x-encabezado-seccion :etiqueta="config('admisiones.etiqueta')" :titulo="config('admisiones.titulo')" id="titulo-admisiones">
+            {{ config('admisiones.bajada') }}
         </x-encabezado-seccion>
 
-        @include('publico.partials.pasos-admision')
+        <ol class="vn-rejilla vn-rejilla--pasos">
+            @foreach (config('admisiones.pasos') as $paso)
+                <x-tarjeta elemento="li" :numero="$loop->iteration" :titulo="$paso['titulo']" :tono="$loop->last ? 'ocre' : 'verde'" nivel-titulo="h3" compacta>
+                    @if ($paso['telefono_secretaria'] ?? false)
+                        <p>
+                            {{ $paso['texto'] }}
+                            <a href="tel:{{ config('institucion.secretaria.telefono_enlace') }}">{{ config('institucion.secretaria.telefono') }}</a>
+                            {{ $paso['texto_final'] }}
+                        </p>
+                    @else
+                        <p>{{ $paso['texto'] }}</p>
+                    @endif
+                </x-tarjeta>
+            @endforeach
+        </ol>
 
-        <div>
-            <x-boton :href="route('admisiones')" variante="contorno">Ver proceso completo y requisitos</x-boton>
+        <div class="vn-admision-contacto">
+            <p class="vn-admision-contacto__texto">{{ config('admisiones.contacto.texto') }}</p>
+            <x-boton :href="'tel:'.config('institucion.secretaria.telefono_enlace')" variante="contorno" icono="telephone" icono-al-inicio>
+                {{ config('admisiones.contacto.boton') }} · {{ config('institucion.secretaria.telefono') }}
+            </x-boton>
         </div>
     </div>
 </section>

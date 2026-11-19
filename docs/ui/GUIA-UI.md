@@ -50,7 +50,7 @@ Los colores de Bootstrap (`--bs-primary`, etc.) se sobrescriben en `tokens.css` 
 
 ## Navegación (navbar de todas las páginas públicas)
 
-`Logo + "Unidad Educativa / Vida Nueva"` · Inicio · Institucional ▾ (Nosotros, Exploradores Vida Nueva, Sucursales) · Admisiones · Oferta académica · Anuncios · Contacto · [Trabaja con nosotros] (contorno verde) · [Agendar cita] (ocre)
+`Logo + "Unidad Educativa / Vida Nueva"` · Inicio · Institucional ▾ (Nosotros, Exploradores Vida Nueva, Sucursales) · Admisiones (ancla `#admisiones` del Inicio) · Oferta académica · Anuncios · Contacto · [Trabaja con nosotros] (contorno verde) · [Agendar cita] (ocre)
 
 - Fijo arriba y con fondo blanco.
 - En menos de 1100 px se recoge en un menú de hamburguesa (componente collapse de Bootstrap).
@@ -64,7 +64,6 @@ Los colores de Bootstrap (`--bs-primary`, etc.) se sobrescriben en `tokens.css` 
 | `/nosotros` | Nosotros | Estática |
 | `/exploradores` | Club Exploradores Vida Nueva | Estática |
 | `/sucursales` | Sucursales (Quito y Cojimíes) | Estática |
-| `/admisiones` | Proceso de admisión | Estática |
 | `/oferta-academica` | Oferta académica | Estática |
 | `/contacto` | Contacto | Estática |
 | `/anuncios` | Anuncios vigentes | Dinámica |
@@ -93,7 +92,12 @@ Los colores de Bootstrap (`--bs-primary`, etc.) se sobrescriben en `tokens.css` 
    | Bachillerato Técnico | 15 a 17 años | Tres años que los preparan para la universidad y el trabajo, con formación técnica y principios cristianos que guían sus decisiones. |
 
    Los textos viven en `config/oferta_academica.php` (única fuente para Inicio, Oferta académica y las páginas de nivel).
-5. **Admisiones:** 4 pasos numerados y un botón a la página.
+5. **Admisiones** (`id="admisiones"`, única ubicación del proceso; no hay página `/admisiones`). Textos en `config/admisiones.php`:
+   - Etiqueta "Admisiones", título "Así es el proceso de admisión" y bajada "Cuatro pasos para formar parte de la familia Vida Nueva."
+   - 4 tarjetas numeradas (el paso 4 con el círculo ocre): Solicita información (con el teléfono de Secretaría como enlace `tel:`), Entrega la documentación, Entrevista y evaluación, Matrícula.
+   - Franja de contacto debajo (fondo verde tinte): "¿Tienes dudas sobre la admisión?" y botón píldora de contorno verde con ícono `bi-telephone`: "Llamar a Secretaría · 099 606 6580" (`tel:+593996066580`).
+   - El teléfono de Secretaría se define una sola vez en `config/institucion.php` → `secretaria`.
+   - Todos los enlaces a Admisiones (navbar, footer, páginas de nivel y Oferta académica) apuntan a `route('inicio') . '#admisiones'`. La sección usa `.vn-seccion--ancla` (`scroll-margin-top: var(--vn-alto-navbar)`) para que el navbar fijo no tape el título.
 6. **Exploradores:** fondo hueso cálido, carrusel de fotos del club (sección `exploradores`), texto, etiquetas de actividades y botón verde.
 7. **Sucursales:** 2 tarjetas (Quito con la etiqueta "Atiende citas en línea").
 8. **Footer** verde oscuro: logo, Institución, Servicios, Contacto, redes y derechos.
@@ -134,19 +138,19 @@ El contenido sale de `config/oferta_academica.php`; los medios, de `config/fotos
   - derecha: carrusel de fotos grande (`niveles.{nivel}.portada`).
 - **B. Así aprenden:** 3 ítems en fila (1 columna en celular), cada uno con un ícono de Bootstrap Icons en un círculo y una frase corta. Sin párrafos.
 - **C. Etapas** (solo si el nivel tiene): tarjetas compactas con nombre, etiqueta de grado y edad, y una frase.
-- **D. Figuras profesionales** (solo Bachillerato): 4 tarjetas, cada una con su carrusel (`niveles.bachillerato.figuras.{figura}`), nombre y una frase. Debajo, el bloque destacado de **Producción** a dos columnas: texto corto + carrusel (`niveles.bachillerato.produccion`).
+- **D. Figuras profesionales** (solo Bachillerato): 4 tarjetas, cada una con su carrusel (`niveles.bachillerato.figuras.{figura}`), nombre y una frase.
 - **E. Galería:** mosaico de 1 elemento grande y 4 pequeños (2 columnas en celular). Cada elemento es foto o video (`niveles.{nivel}.galeria`); el primer espacio está pensado para un video.
 - **F. Valores:** franja verde botella con una sola frase grande en serif, texto blanco y una línea decorativa ocre. En Maternal, una segunda línea pequeña con el mensaje de familia.
-- **G. Cierre:** enlace "Ver proceso de admisión" y botones píldora a los otros 3 niveles.
+- **G. Cierre:** enlace "Ver proceso de admisión" (a la sección `#admisiones` del Inicio) y botones píldora a los otros 3 niveles.
 
 **Regla de oro:** ningún bloque lleva más de 2 líneas de texto seguidas.
 
 **Fotos y videos:**
 
-- Fotos en `public/img/fotos/niveles/{nivel}/{bloque}/` (`portada`, `galeria`; en Bachillerato además `produccion`).
+- Fotos en `public/img/fotos/niveles/{nivel}/{bloque}/` (`portada`, `galeria`).
 - Figuras profesionales en `public/img/fotos/niveles/bachillerato/figuras/{figura}/` (`soporte-informatico`, `electromecanica-automotriz`, `mecatronica`, `gestion-financiera-contable`).
-- Videos cortos en `public/videos/niveles/{nivel}/`, solo en la galería. Se registran con `'tipo' => 'video'`, `archivo`, `poster` (imagen de portada en `public/img/fotos/...`), `descripcion`, `ancho` y `alto`.
-- Videos con `<video muted loop playsinline preload="none">`, imagen `poster` y botón accesible de pausar/reanudar. El módulo `public/js/modulos/video-galeria/` los reproduce solo mientras están visibles (IntersectionObserver), los pausa al salir de pantalla y no los inicia solo con `prefers-reduced-motion`.
+- Videos cortos en `public/videos/niveles/{nivel}/`, solo en la galería. Se registran con `'tipo' => 'video'`, `archivo`, `descripcion`, `ancho`, `alto` y, opcional, `poster` (imagen de portada en `public/img/fotos/...`; sin `poster` se muestra el primer cuadro del video).
+- Videos con `<video muted loop playsinline>` (`preload="none"` con `poster`; `preload="metadata"` sin él) y botón accesible de pausar/reanudar. El módulo `public/js/modulos/video-galeria/` los reproduce solo mientras están visibles (IntersectionObserver), los pausa al salir de pantalla y no los inicia solo con `prefers-reduced-motion`.
 - La CSP permite `media-src 'self'`: los videos se sirven desde el propio sitio, nunca desde servicios externos.
 - Sin medios reales, cada espacio muestra un marcador: "Foto: {nivel} – {bloque}" o "Video: {nivel}".
 

@@ -73,14 +73,6 @@
     color: var(--vn-texto-titulo);
 }
 
-/* D. Producción (bloque destacado debajo de las figuras) */
-.vn-nivel-produccion {
-    margin-top: 16px;
-    padding: 40px;
-    border: 1px solid var(--vn-borde-calido);
-    border-radius: var(--vn-radio-foto);
-    background: var(--vn-ocre-tinte);
-}
 
 /* E. Galería en mosaico: 1 grande + 4 pequeños */
 .vn-nivel-galeria {
@@ -177,10 +169,6 @@
 
     .vn-nivel-portada__frase {
         font-size: 20px;
-    }
-
-    .vn-nivel-produccion {
-        padding: 24px;
     }
 
     .vn-nivel-valores__frase {

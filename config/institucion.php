@@ -16,6 +16,15 @@ return [
 
     'correo' => '[Correo institucional]',
 
+    /*
+    | Secretaría General: único lugar donde se define su teléfono.
+    | telefono: texto visible. telefono_enlace: formato internacional para los enlaces tel:.
+    */
+    'secretaria' => [
+        'telefono' => '099 606 6580',
+        'telefono_enlace' => '+593996066580',
+    ],
+
     'cifras' => [
         ['valor' => '900+', 'texto' => 'Estudiantes'],
         ['valor' => '50+', 'texto' => 'Profesionales'],

@@ -176,3 +176,23 @@
         left: 0;
     }
 }
+
+/* Admisiones: franja de contacto debajo de los pasos */
+.vn-admision-contacto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 24px 28px;
+    border: 1px solid var(--vn-borde);
+    border-radius: var(--vn-radio-tarjeta);
+    background: var(--vn-verde-tinte);
+}
+
+.vn-admision-contacto__texto {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--vn-texto-titulo);
+}

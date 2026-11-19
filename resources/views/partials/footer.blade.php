@@ -16,7 +16,7 @@
                 <ul class="vn-footer__lista">
                     <li><a href="{{ route('nosotros') }}" class="vn-footer__enlace">Nosotros</a></li>
                     <li><a href="{{ route('oferta-academica') }}" class="vn-footer__enlace">Oferta académica</a></li>
-                    <li><a href="{{ route('admisiones') }}" class="vn-footer__enlace">Admisiones</a></li>
+                    <li><a href="{{ route('inicio') }}#admisiones" class="vn-footer__enlace">Admisiones</a></li>
                     <li><a href="{{ route('exploradores') }}" class="vn-footer__enlace">Exploradores Vida Nueva</a></li>
                 </ul>
             </nav>

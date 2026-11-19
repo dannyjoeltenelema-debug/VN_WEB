@@ -17,7 +17,7 @@
             @include('publico.partials.tarjetas-niveles')
 
             <div>
-                <x-boton :href="route('admisiones')" variante="contorno" icono="arrow-right">Ver proceso de admisión</x-boton>
+                <x-boton :href="route('inicio').'#admisiones'" variante="contorno" icono="arrow-right">Ver proceso de admisión</x-boton>
             </div>
         </div>
     </section>

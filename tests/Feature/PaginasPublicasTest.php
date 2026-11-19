@@ -19,7 +19,6 @@ class PaginasPublicasTest extends TestCase
             'nosotros' => ['nosotros'],
             'exploradores' => ['exploradores'],
             'sucursales' => ['sucursales'],
-            'admisiones' => ['admisiones'],
             'oferta académica' => ['oferta-academica'],
             'contacto' => ['contacto'],
             'anuncios (próximamente)' => ['anuncios'],

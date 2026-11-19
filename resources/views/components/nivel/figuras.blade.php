@@ -1,6 +1,5 @@
 {{--
-    Bloque D. Figuras profesionales: una tarjeta con carrusel por figura
-    y, debajo, el bloque destacado de Producción (texto + carrusel).
+    Bloque D. Figuras profesionales: una tarjeta con carrusel por figura.
 --}}
 @props(['nivel'])
 
@@ -18,16 +17,5 @@
                 </x-tarjeta>
             @endforeach
         </ul>
-
-        @if ($nivel['produccion'])
-            <div class="vn-nivel-produccion vn-dos-columnas">
-                <div class="vn-dos-columnas__textos">
-                    <x-encabezado-seccion :etiqueta="$nivel['nombre']" :titulo="$nivel['produccion']['titulo']" />
-                    <p class="vn-parrafo vn-parrafo--grande">{{ $nivel['produccion']['texto'] }}</p>
-                </div>
-
-                <x-carrusel-fotos :seccion="$nivel['medios'].'.produccion'" variante="ancha" />
-            </div>
-        @endif
     </div>
 </section>

@@ -89,7 +89,9 @@ class CarruselFotosTest extends TestCase
                 if (($medio['tipo'] ?? 'foto') === 'video') {
                     $this->assertStringEndsWith('.galeria', $seccion, "{$referencia}: los videos solo van en las secciones de galería.");
                     $this->assertArchivoExiste('videos/'.$medio['archivo'], $referencia);
-                    $this->assertArchivoExiste('img/fotos/'.($medio['poster'] ?? ''), "{$referencia} (poster)");
+                    if (isset($medio['poster'])) {
+                        $this->assertArchivoExiste('img/fotos/'.$medio['poster'], "{$referencia} (poster)");
+                    }
                     $this->assertNotEmpty($medio['descripcion'] ?? null, "{$referencia}: falta la descripción del video.");
 
                     continue;

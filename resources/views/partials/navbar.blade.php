@@ -30,7 +30,7 @@
                         </ul>
                     </li>
                     <li>
-                        <a href="{{ route('admisiones') }}" @class(['vn-navbar__enlace', 'vn-navbar__enlace--activo' => request()->routeIs('admisiones')]) @if (request()->routeIs('admisiones')) aria-current="page" @endif>Admisiones</a>
+                        <a href="{{ route('inicio') }}#admisiones" class="vn-navbar__enlace">Admisiones</a>
                     </li>
                     <li>
                         <a href="{{ route('oferta-academica') }}" @class(['vn-navbar__enlace', 'vn-navbar__enlace--activo' => request()->routeIs('oferta-academica', 'oferta-academica.*')]) @if (request()->routeIs('oferta-academica', 'oferta-academica.*')) aria-current="page" @endif>Oferta académica</a>

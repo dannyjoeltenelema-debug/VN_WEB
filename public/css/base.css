@@ -70,6 +70,11 @@ img {
     background: var(--vn-gris-fondo);
 }
 
+/* Sección destino de un enlace con ancla (#...): el navbar fijo no tapa su título */
+.vn-seccion--ancla {
+    scroll-margin-top: var(--vn-alto-navbar);
+}
+
 .vn-pila {
     display: flex;
     flex-direction: column;

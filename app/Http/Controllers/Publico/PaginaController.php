@@ -27,11 +27,6 @@ class PaginaController extends Controller
         return view('publico.sucursales.index');
     }
 
-    public function admisiones(): View
-    {
-        return view('publico.admisiones.index');
-    }
-
     public function ofertaAcademica(): View
     {
         return view('publico.oferta-academica.index');

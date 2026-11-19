@@ -15,7 +15,6 @@ Route::controller(PaginaController::class)->group(function (): void {
     Route::get('/nosotros', 'nosotros')->name('nosotros');
     Route::get('/exploradores', 'exploradores')->name('exploradores');
     Route::get('/sucursales', 'sucursales')->name('sucursales');
-    Route::get('/admisiones', 'admisiones')->name('admisiones');
     Route::get('/oferta-academica', 'ofertaAcademica')->name('oferta-academica');
     Route::get('/oferta-academica/{nivel}', 'nivel')
         ->whereIn('nivel', array_keys(config('oferta_academica.niveles')))

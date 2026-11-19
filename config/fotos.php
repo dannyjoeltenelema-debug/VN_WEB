@@ -18,9 +18,9 @@ declare(strict_types=1);
 |     ancho y alto: tamaño real en píxeles. encuadre (opcional): arriba | centro | abajo.
 |
 | Video corto (solo en las secciones "galeria"):
-|     ['tipo' => 'video', 'archivo' => 'niveles/maternal/recreo.mp4', 'poster' => 'niveles/maternal/galeria/recreo.jpg',
-|      'descripcion' => 'Niños jugando en el recreo', 'ancho' => 1280, 'alto' => 720],
-|     archivo: ruta dentro de public/videos. poster: imagen de portada dentro de public/img/fotos.
+|     ['tipo' => 'video', 'archivo' => 'niveles/maternal/recreo.mp4', 'descripcion' => 'Niños jugando en el recreo', 'ancho' => 1280, 'alto' => 720],
+|     archivo: ruta dentro de public/videos. Póngalo primero en la lista: ocupa el espacio grande de la galería.
+|     poster (opcional): imagen de portada dentro de public/img/fotos; sin ella se ve el primer cuadro del video.
 |
 | Mientras una sección no tenga elementos, se muestran marcadores con el estilo de espacio de foto.
 */
@@ -110,10 +110,6 @@ return [
             ],
             'galeria' => [
                 'nombre' => 'Bachillerato Técnico – galería',
-                'fotos' => [],
-            ],
-            'produccion' => [
-                'nombre' => 'Bachillerato Técnico – producción',
                 'fotos' => [],
             ],
             'figuras' => [
