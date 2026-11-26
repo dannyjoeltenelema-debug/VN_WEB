@@ -115,7 +115,7 @@ class CarruselFotosTest extends TestCase
         $this->assertSame(1, substr_count($html, 'js/modulos/carrusel-fotos/main.js'));
         $this->assertSame(1, substr_count($html, 'css/componentes/carrusel-fotos.css'));
         $this->assertStringContainsString('<script type="module"', $html);
-        $this->assertSame(4, substr_count($html, 'data-carrusel-fotos'));
+        $this->assertSame(4, substr_count($html, 'id="carrusel-fotos-niveles-'));
     }
 
     /**

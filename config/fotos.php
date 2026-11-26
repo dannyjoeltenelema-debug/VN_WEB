@@ -29,13 +29,17 @@ return [
     'hero' => [
         'nombre' => 'Inicio',
         'fotos' => [
+            ['archivo' => 'hero/40anosVN.jpg', 'alt' => '40 años', 'ancho' => 1000, 'alto' => 747, 'encuadre' => 'abajo'],
             ['archivo' => 'hero/hero12.jpg', 'alt' => 'Banda de Guerra', 'ancho' => 1204, 'alto' => 964, 'encuadre' => 'abajo'],
         ],
     ],
 
     'nosotros' => [
         'nombre' => 'Nuestra institución',
-        'fotos' => [],
+        'fotos' => [
+            ['archivo' => 'nosotros/40anosVN.jpg', 'alt' => '40 años', 'ancho' => 1000, 'alto' => 747, 'encuadre' => 'abajo'],
+
+        ],
     ],
 
     'exploradores' => [
@@ -51,12 +55,18 @@ return [
 
     'sucursal-quito' => [
         'nombre' => 'Sede Quito',
-        'fotos' => [],
+        'fotos' => [
+            ['archivo' => 'sucursal-quito/MatrizVN1.jpg', 'alt' => 'Fachada de la sede Quito de la Unidad Educativa Vida Nueva', 'ancho' => 1024, 'alto' => 768, 'encuadre' => 'arriba'],
+
+        ],
     ],
 
     'sucursal-cojimies' => [
         'nombre' => 'Sede Cojimíes',
-        'fotos' => [],
+        'fotos' => [
+            ['archivo' => 'sucursal-cojimies/CojimiesVN.jpg', 'alt' => 'Sede Cojimíes de la Unidad Educativa Vida Nueva', 'ancho' => 1280, 'alto' => 832, 'encuadre' => 'arriba'],
+
+        ],
     ],
 
     /*
@@ -72,54 +82,90 @@ return [
                 'fotos' => [
                     ['archivo' => 'niveles/maternal/portada/Maternal1.jpeg', 'alt' => 'Niño sentado en el aula de Maternal, decorada con dibujos infantiles', 'ancho' => 1204, 'alto' => 1600, 'encuadre' => 'abajo'],
                     ['archivo' => 'niveles/maternal/portada/Maternal2.jpeg', 'alt' => 'Área de juego de Maternal con piscina de pelotas y corral de colores', 'ancho' => 1204, 'alto' => 1600, 'encuadre' => 'abajo'],
-                    ['archivo' => 'niveles/maternal/portada/Maternal3.jpeg', 'alt' => 'Rincón de juego de Maternal con corral, colchonetas y piscina de pelotas', 'ancho' => 1204, 'alto' => 1600, 'encuadre' => 'abajo'],
+                    ['archivo' => 'niveles/maternal/portada/Maternal3.jpg', 'alt' => 'Rincón de juego de Maternal con corral, colchonetas y piscina de pelotas', 'ancho' => 465, 'alto' => 617, 'encuadre' => 'abajo'],
                 ],
             ],
             'galeria' => [
                 'nombre' => 'Maternal – galería',
-                'fotos' => [],
+                'fotos' => [
+                    ['tipo' => 'video', 'archivo' => 'niveles/maternal/videoM1.mp4', 'descripcion' => 'Video de actividades en Maternal', 'ancho' => 1920, 'alto' => 1080],
+                    ['archivo' => 'niveles/maternal/galeria/maternal1.jpg', 'alt' => 'Niño sentado en el aula de Maternal, decorada con dibujos infantiles', 'ancho' => 465, 'alto' => 617, 'encuadre' => 'abajo'],
+                    ['archivo' => 'niveles/maternal/galeria/maternal2.jpg', 'alt' => 'Niños de Maternal en el aula', 'ancho' => 465, 'alto' => 617, 'encuadre' => 'abajo'],
+                    ['archivo' => 'niveles/maternal/galeria/maternal3.jpg', 'alt' => 'Niños de Maternal en el aula', 'ancho' => 465, 'alto' => 617, 'encuadre' => 'abajo'],
+                    ['archivo' => 'niveles/maternal/galeria/maternal4.jpg', 'alt' => 'Niños de Maternal en el aula', 'ancho' => 465, 'alto' => 617, 'encuadre' => 'abajo'],
+
+                ],
             ],
         ],
 
         'inicial' => [
             'portada' => [
                 'nombre' => 'Educación Inicial – portada',
-                'fotos' => [],
+                'fotos' => [
+                    ['archivo' => 'niveles/inicial/portada/Iniciales1.jpeg', 'alt' => 'Niños de Educación Inicial en clase', 'ancho' => 1198, 'alto' => 1600, 'encuadre' => 'abajo'],
+                    ['archivo' => 'niveles/inicial/portada/Iniciales2.jpg', 'alt' => 'Niños de Educación Inicial en clase', 'ancho' => 1536, 'alto' => 1159, 'encuadre' => 'abajo'],
+
+                ],
             ],
             'galeria' => [
                 'nombre' => 'Educación Inicial – galería',
-                'fotos' => [],
+                'fotos' => [
+                    ['tipo' => 'video', 'archivo' => 'niveles/inicial/inicial1.mp4', 'descripcion' => 'Video de actividades en Educación Inicial', 'ancho' => 1920, 'alto' => 1080],
+                    ['archivo' => 'niveles/inicial/galeria/inicial1.jpg', 'alt' => 'Niños de Educación Inicial en clase', 'ancho' => 1198, 'alto' => 1600, 'encuadre' => 'abajo'],
+                    ['archivo' => 'niveles/inicial/galeria/inicial2.jpg', 'alt' => 'Niños de Educación Inicial en clase', 'ancho' => 1600, 'alto' => 1204, 'encuadre' => 'abajo'],
+                    ['archivo' => 'niveles/inicial/galeria/inicial3.jpg', 'alt' => 'Niños de Educación Inicial en clase', 'ancho' => 1600, 'alto' => 1204, 'encuadre' => 'abajo'],
+                    ['archivo' => 'niveles/inicial/galeria/inicial4.jpg', 'alt' => 'Niños de Educación Inicial en clase', 'ancho' => 1600, 'alto' => 1204, 'encuadre' => 'abajo'],
+
+                ],
             ],
         ],
 
         'basica' => [
             'portada' => [
                 'nombre' => 'Educación General Básica – portada',
-                'fotos' => [],
+                'fotos' => [
+                    ['archivo' => 'niveles/basica/portada/basica1.jpg', 'alt' => 'Estudiantes de Educación General Básica', 'ancho' => 463, 'alto' => 417, 'encuadre' => 'abajo'],
+
+                ],
             ],
             'galeria' => [
                 'nombre' => 'Educación General Básica – galería',
-                'fotos' => [],
+                'fotos' => [
+                    ['tipo' => 'video', 'archivo' => 'niveles/basica/video.mp4', 'descripcion' => 'Video de actividades en Educación General Básica', 'ancho' => 1920, 'alto' => 1080],
+
+                ],
             ],
         ],
 
         'bachillerato' => [
             'portada' => [
                 'nombre' => 'Bachillerato Técnico – portada',
-                'fotos' => [],
+                'fotos' => [
+                    ['archivo' => 'niveles/bachillerato/portada/3ro_portada1.jpg', 'alt' => 'Estudiantes de Bachillerato Técnico', 'ancho' => 1024, 'alto' => 765, 'encuadre' => 'abajo'],
+
+                ],
             ],
             'galeria' => [
                 'nombre' => 'Bachillerato Técnico – galería',
-                'fotos' => [],
+                'fotos' => [
+                    ['archivo' => 'niveles/bachillerato/galeria/bachillerato1.jpg', 'alt' => 'Estudiantes de Bachillerato Técnico', 'ancho' => 1599, 'alto' => 899, 'encuadre' => 'abajo'],
+                    ['archivo' => 'niveles/bachillerato/galeria/bachillerato2.jpg', 'alt' => 'Estudiantes de Bachillerato Técnico', 'ancho' => 1204, 'alto' => 1134, 'encuadre' => 'abajo'],
+                ],
             ],
             'figuras' => [
                 'soporte-informatico' => [
                     'nombre' => 'Soporte Informático',
-                    'fotos' => [],
+                    'fotos' => [
+                        ['archivo' => 'niveles/bachillerato/figuras/soporte-informatico/informatica.jpeg', 'alt' => 'Estudiantes de Soporte Informático en el laboratorio', 'ancho' => 1079, 'alto' => 1019, 'encuadre' => 'abajo'],
+
+                    ],
                 ],
                 'electromecanica-automotriz' => [
                     'nombre' => 'Electromecánica Automotriz',
-                    'fotos' => [],
+                    'fotos' => [
+                        ['archivo' => 'niveles/bachillerato/figuras/electromecanica-automotriz/automotriz1.jpeg', 'alt' => 'Estudiantes de Electromecánica Automotriz en el taller', 'ancho' => 720, 'alto' => 681, 'encuadre' => 'abajo'],
+
+                    ],
                 ],
                 'mecatronica' => [
                     'nombre' => 'Mecatrónica',
@@ -127,7 +173,11 @@ return [
                 ],
                 'gestion-financiera-contable' => [
                     'nombre' => 'Gestión Financiera y Contable',
-                    'fotos' => [],
+                    'fotos' => [
+                        ['archivo' => 'niveles/bachillerato/figuras/gestion-financiera-contable/contabilidad1.jpg', 'alt' => 'Estudiantes de Gestión Financiera y Contable', 'ancho' => 1600, 'alto' => 1204, 'encuadre' => 'abajo'],
+                        ['archivo' => 'niveles/bachillerato/figuras/gestion-financiera-contable/contabilidad2.jpg', 'alt' => 'Estudiantes de Gestión Financiera y Contable', 'ancho' => 1280, 'alto' => 963, 'encuadre' => 'abajo'],
+
+                    ],
                 ],
             ],
         ],
